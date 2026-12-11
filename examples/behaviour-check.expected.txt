@@ -1,0 +1,38 @@
+course C-201: capacity 1, prerequisites [C-101]
+registered A (completed: [C-101])
+registered B (completed: [C-101])
+registered D (completed: [])
+enroll A -> ENROLLED
+  Enrolled in C-201.
+enroll A -> ALREADY_ENROLLED
+  Already enrolled in C-201; nothing changed.
+enroll B -> WAITLISTED (position 1)
+  Course is full. You are on the waitlist at position 1.
+enroll B -> ALREADY_WAITLISTED (position 1)
+  Course is full. You are on the waitlist at position 1.
+enroll D -> WAITLISTED (position 2)
+  You are on the waitlist at position 2 but cannot be promoted until you complete: C-101.
+  missing prerequisites: [C-101]
+drop A -> DROPPED
+  Dropped from C-201. Promoted from the waitlist: B.
+  promoted: [B]
+drop A -> NOT_REGISTERED
+  Learner A is neither enrolled nor waitlisted for C-201; nothing changed.
+drop nobody -> NOT_REGISTERED
+  Learner nobody is neither enrolled nor waitlisted for C-201; nothing changed.
+enroll ghost -> UNKNOWN_LEARNER
+  Learner ghost is not known; the request was ignored.
+enrolled (1/1): [B]
+waitlist (1): [D]
+drop B -> DROPPED
+  Dropped from C-201. No eligible learner was waiting; ineligible learners keep their place.
+  skipped: D (missing [C-101]) - A seat was available and you were considered for it, but you are not eligible. Your place in the waitlist is kept. Complete: C-101 to be considered for the next opening.
+enrolled (0/1): []
+waitlist (1): [D]
+status D -> WAITLISTED (position 1)
+  You are first in the waitlist, but you can be enrolled only once you complete: C-101. Until then, eligible learners behind you are offered open seats first.
+  missing prerequisites: [C-101]
+D completed C-101
+process -> promoted [D]
+enrolled (1/1): [D]
+waitlist (0): []

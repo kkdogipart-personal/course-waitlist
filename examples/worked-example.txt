@@ -1,0 +1,30 @@
+# Worked example from docs/DESIGN.md section 4.
+# Offering C-201, capacity 2, prerequisite C-101.
+# Run:  java -cp target/classes com.example.waitlist.Cli --course C-201 --capacity 2 --prereq C-101 < examples/worked-example.txt
+
+# Learners A, B, E, F have completed the prerequisite. D has not.
+learner A C-101
+learner B C-101
+learner D
+learner E C-101
+learner F C-101
+
+# Step 1: A enrolls.
+enroll A
+# Step 2: D asks while a seat is free, but is ineligible, so D waits at position 1.
+enroll D
+# Step 3: B enrolls. D is skipped (and keeps the front place); B takes the seat.
+enroll B
+# Step 4: the course is full, so E waits (position 2).
+enroll E
+show
+# Step 5: A drops. D is first but ineligible, so D is skipped and keeps their place; E is promoted.
+drop A
+show
+# D asks where they stand.
+status D
+# Step 6: D completes the prerequisite. F asks (course is full, so F waits behind D). B drops: D goes first.
+complete D C-101
+enroll F
+drop B
+show

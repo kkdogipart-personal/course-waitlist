@@ -1,0 +1,35 @@
+course C-201: capacity 2, prerequisites [C-101]
+registered A (completed: [C-101])
+registered B (completed: [C-101])
+registered D (completed: [])
+registered E (completed: [C-101])
+registered F (completed: [C-101])
+enroll A -> ENROLLED
+  Enrolled in C-201.
+enroll D -> WAITLISTED (position 1)
+  You are first in the waitlist, but you can be enrolled only once you complete: C-101. Until then, eligible learners behind you are offered open seats first.
+  missing prerequisites: [C-101]
+enroll B -> ENROLLED
+  Enrolled in C-201.
+  skipped: D (missing [C-101]) - A seat was available and you were considered for it, but you are not eligible. Your place in the waitlist is kept. Complete: C-101 to be considered for the next opening.
+enroll E -> WAITLISTED (position 2)
+  Course is full. You are on the waitlist at position 2.
+enrolled (2/2): [A, B]
+waitlist (2): [D, E]
+drop A -> DROPPED
+  Dropped from C-201. Promoted from the waitlist: E.
+  promoted: [E]
+  skipped: D (missing [C-101]) - A seat was available and you were considered for it, but you are not eligible. Your place in the waitlist is kept. Complete: C-101 to be considered for the next opening.
+enrolled (2/2): [B, E]
+waitlist (1): [D]
+status D -> WAITLISTED (position 1)
+  You are first in the waitlist, but you can be enrolled only once you complete: C-101. Until then, eligible learners behind you are offered open seats first.
+  missing prerequisites: [C-101]
+D completed C-101
+enroll F -> WAITLISTED (position 2)
+  Course is full. You are on the waitlist at position 2.
+drop B -> DROPPED
+  Dropped from C-201. Promoted from the waitlist: D.
+  promoted: [D]
+enrolled (2/2): [E, D]
+waitlist (1): [F]

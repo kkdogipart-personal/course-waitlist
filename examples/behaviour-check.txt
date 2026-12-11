@@ -1,0 +1,39 @@
+# Behaviour check: one pass through the acceptance criteria. Offering C-201, capacity 1, prerequisite C-101.
+# Run:  java -cp target/classes com.example.waitlist.Cli --course C-201 --capacity 1 --prereq C-101 < examples/behaviour-check.txt
+# Compare with examples/behaviour-check.expected.txt. Each section says what it demonstrates.
+
+# A and B have completed the prerequisite. D has not.
+learner A C-101
+learner B C-101
+learner D
+
+# AC1: a seat is free and A is eligible -> ENROLLED.
+enroll A
+# AC2: a duplicate request creates no second record -> ALREADY_ENROLLED.
+enroll A
+# AC2: the course is full, so eligible B joins the waitlist once -> WAITLISTED position 1.
+enroll B
+# AC2: B asks again -> ALREADY_WAITLISTED, still position 1.
+enroll B
+# AC4: D is ineligible. D waits (position 2) but cannot be promoted until C-101 is completed.
+enroll D
+
+# AC3: A drops. The earliest eligible waiter (B) is promoted. D is not examined: no seat is left.
+drop A
+# AC5: dropping A again changes nothing -> NOT_REGISTERED (and promotes nobody).
+drop A
+# AC5: dropping someone never registered, and enrolling someone unknown, change nothing.
+drop nobody
+enroll ghost
+show
+
+# AC4: B drops. The seat is free but the only waiter (D) is ineligible: D is skipped, keeps their
+# place, and the seat stays open. D is told what to complete.
+drop B
+show
+status D
+
+# D completes the prerequisite. Nothing happens by itself; 'process' runs the promotion pass.
+complete D C-101
+process
+show
